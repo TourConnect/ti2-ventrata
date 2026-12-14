@@ -600,5 +600,6 @@ describe('ventrata mappings', () => {
     }));
     expect(booking.publicUrl).toBe('https://api.ventrata.com/octo/pdf?booking=booking-2');
     expect(booking.privateUrl).toBe('https://api.ventrata.com/octo/pdf?booking=booking-2');
+    expect(booking).toMatchObject({ status: 'Confirmed', normalizedStatus: 'CONFIRMED' });
   });
 });
