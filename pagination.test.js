@@ -114,6 +114,7 @@ describe('OCTO list pagination', () => {
       typeDefsAndQueries: { bookingTypeDefs, bookingQuery },
     });
     expect(bookings.map(booking => booking.id)).toEqual(['b1', 'b2']);
+    expect(bookings.map(booking => booking.normalizedStatus)).toEqual(['CONFIRMED', 'CONFIRMED']);
     expect(axios.mock.calls[0][0].url).toBe('https://api.ventrata.com/octo/bookings?resellerReference=REF-1');
     expect(axios.mock.calls[1][0].params.page).toBe('next-booking');
   });

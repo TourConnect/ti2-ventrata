@@ -564,7 +564,7 @@ describe('ventrata mappings', () => {
     const booking = await translateBooking({
       rootValue: {
         id: 'booking-2',
-        status: 'CONFIRMED',
+        status: 'confirmed',
         unitItems: [],
         option: {
           id: 'DEFAULT',
