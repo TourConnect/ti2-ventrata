@@ -564,7 +564,7 @@ describe('ventrata mappings', () => {
     const booking = await translateBooking({
       rootValue: {
         id: 'booking-2',
-        status: 'CONFIRMED',
+        status: 'confirmed',
         unitItems: [],
         option: {
           id: 'DEFAULT',
@@ -600,5 +600,6 @@ describe('ventrata mappings', () => {
     }));
     expect(booking.publicUrl).toBe('https://api.ventrata.com/octo/pdf?booking=booking-2');
     expect(booking.privateUrl).toBe('https://api.ventrata.com/octo/pdf?booking=booking-2');
+    expect(booking).toMatchObject({ status: 'Confirmed', normalizedStatus: 'CONFIRMED' });
   });
 });

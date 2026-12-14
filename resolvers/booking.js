@@ -2,6 +2,8 @@ const { makeExecutableSchema } = require('@graphql-tools/schema');
 const R = require('ramda');
 const { graphql } = require('graphql');
 
+const bookingStatuses = new Map([['CONFIRMED', 'CONFIRMED'], ['CANCELLED', 'CANCELLED']]);
+
 const isHttpUrl = value => typeof value === 'string' && /^https?:\/\//i.test(value);
 
 const getFirstHttpDeliveryUrl = root => {
@@ -102,7 +104,8 @@ const translateBooking = async ({ rootValue, typeDefs, query }) => {
     source: query,
   });
   if (retVal.errors) throw new Error(retVal.errors);
-  return retVal.data;
+  const status = typeof rootValue.status === 'string' ? rootValue.status.toUpperCase() : '';
+  return { ...retVal.data, normalizedStatus: bookingStatuses.get(status) || 'OTHER' };
 };
 
 module.exports = {
